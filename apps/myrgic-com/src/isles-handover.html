@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Myrgic Isles: handing over</title>
+<!-- Lies at https://myrgic.com/isles-handover.html, beside /isles/ and not in it, for the service worker of the old game answers every page in there with the game. isles.myrgic.com/play/ opens it unseen (packs/isles/moving.js in oracle-modeller), and it tells that page, and no other, what this browser keeps of the isles: the saves, the keys of their doors, the albums. It only reads. Author: Cog. -->
+<p>This page hands your isles over to their new address, <a href="https://isles.myrgic.com/play/">isles.myrgic.com/play</a>. There is nothing to do here.</p>
+<script>
+"use strict";
+const TO = "https://isles.myrgic.com";
+// everything in one database, or null where there is none. (Opening one that isn't there would make it, empty, and the old game couldn't use it: so that is called off)
+const base = name =>
+  new Promise((ok, no) => {
+    const q = indexedDB.open(name);
+    let none = false;
+    q.onupgradeneeded = () => {
+      none = true;
+      q.transaction.abort();
+    };
+    q.onerror = () => (none ? ok(null) : no(q.error));
+    q.onblocked = () => no(new Error("blocked"));
+    q.onsuccess = () => {
+      const db = q.result,
+        names = [...db.objectStoreNames];
+      if (!names.length) {
+        db.close();
+        return ok(null);
+      }
+      const t = db.transaction(names),
+        stores = names.map(n => {
+          const s = t.objectStore(n),
+            o = { name: n, auto: s.autoIncrement, rows: [] };
+          s.openCursor().onsuccess = e => {
+            const c = e.target.result;
+            if (!c) return;
+            o.rows.push([c.key, c.value]);
+            c.continue();
+          };
+          return o;
+        });
+      t.oncomplete = () => {
+        db.close();
+        ok({ name, stores });
+      };
+      t.onerror = t.onabort = () => {
+        db.close();
+        no(t.error);
+      };
+    };
+  });
+if (parent !== self) {
+  addEventListener("message", async e => {
+    if (e.origin !== TO || e.source !== parent || !e.data || e.data.isles !== "all") return;
+    try {
+      const kept = {},
+        bases = [];
+      for (const k of Object.keys(localStorage)) if (k.startsWith("isles")) kept[k] = localStorage.getItem(k);
+      for (const n of ["isles", ...Array.from({ length: 12 }, (_, i) => "isles.log" + (i ? "." + (i + 1) : ""))]) {
+        const b = await base(n);
+        if (b) bases.push(b);
+      }
+      parent.postMessage({ isles: "all", kept, bases }, TO);
+    } catch (x) {
+      parent.postMessage({ isles: "no", why: String((x && x.message) || x) }, TO);
+    }
+  });
+  parent.postMessage({ isles: "ready" }, TO);
+}
+</script>
+</html>
