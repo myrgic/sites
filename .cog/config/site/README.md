@@ -4,7 +4,7 @@ State and config home for the kernel's `SiteProvider` reconciler.
 
 ## What lives here
 
-- **`.state.json`** *(gitignored)* — the kernel's last-known state of managed sites: per-app `address`, `external_id`, deployed `artifact_sha`, `cname_content`, `last_refreshed`. Written by `BuildState` after each `cogos reconcile site --apply`. Regenerable from live state via `--refresh`; not source-of-truth.
+- **`.state.json`** *(gitignored)* — the kernel's last-known state of managed sites: per-app `address`, `external_id`, deployed `artifact_sha`, `cname_content`, `last_refreshed`. Written by `BuildState` after each `cogos reconcile site`. Regenerable from live state via `--refresh`; not source-of-truth.
 
 The declarative **source-of-truth** is one level up: each app's `apps/<name>/site.yaml` is the spec the SiteProvider reads via `LoadConfig`. Drift is the difference between those specs and what `.state.json` last recorded.
 

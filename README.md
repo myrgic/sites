@@ -48,5 +48,9 @@ apps/<name>/
 packages/
   brand-tokens/      colors and type, as CSS
   eigen-form/        a copy of the drawing library behind the mark
-.cog/config/site/    the provider's configuration, explained in its README
+.cog/config/site/    what the provider remembers, explained in its README
 ```
+
+## License
+
+MIT.
