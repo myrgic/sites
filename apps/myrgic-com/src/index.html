@@ -1,87 +1,138 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Myrgic Labs</title>
-<meta name="description" content="Distilling distinction, from datacenter to desktop. Local-first AI infrastructure from Myrgic Labs.">
-<link rel="stylesheet" href="./colors_and_type.css">
+<title>Myrgic</title>
+<meta name="description" content="Myrgic makes places that keep what you leave in them: a sea of islands to share with friends, and a workspace on your own computer that all your AI tools share.">
+<link rel="canonical" href="https://myrgic.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myrgic.com/">
+<meta property="og:title" content="Myrgic">
+<meta property="og:description" content="We make places that keep what you leave in them.">
+<meta property="og:image" content="https://myrgic.com/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Myrgic mark hanging over a harbour at night, like a moon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1d38">
+<link rel="icon" type="image/png" href="media/icon.png">
+<link rel="stylesheet" href="sea.css">
 <style>
-  /* Hidden path to the book: invisible in the essence line, revealed on hover. */
-  .book-link {
-    color: inherit;
-    text-decoration: none;
-    cursor: pointer;
-    border-bottom: 1px solid transparent;
-    transition: color var(--dur-base, 180ms) var(--ease, ease), border-color var(--dur-base, 180ms) var(--ease, ease);
-  }
-  .book-link:hover { color: var(--accent); border-bottom-color: var(--accent-soft); }
+  body { overflow-x: clip; }
+  img { display: block; max-width: 100%; height: auto; }
+  .in { width: min(1160px, 100% - 40px); margin-inline: auto; }
 
-  /* Sections below the hero: static HTML, not React. Renders with no JS
-     so a crawler or JS-less visitor sees real content, not a blank #root. */
-  .sections {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 0 32px var(--s-9, 96px);
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-9, 96px);
+  .top { position: relative; min-height: clamp(600px, 92svh, 900px); background: linear-gradient(90deg, #0a1d38b0, #0a1d3800 56%), url(media/harbour.webp) 25% 80% / cover; }
+  .top .in { position: relative; }
+  nav { display: flex; align-items: center; gap: 4px 26px; padding-top: 18px; font-weight: 800; }
+  nav a { padding: 10px 0; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav .wordmark { margin-right: auto; font-size: 32px; font-weight: 400; }
+  nav .wordmark:hover { text-decoration: none; }
+  .words { padding-top: clamp(20px, 6vh, 64px); max-width: min(620px, 58%); text-shadow: 0 1px 12px #0a1d38; }
+  .words p { margin: 18px 0 26px; max-width: 28em; font-size: 18px; }
+  .words .button { margin: 0 10px 12px 0; text-shadow: none; }
+
+  /* The mark hangs in the sky. The picture stands there until the drawing runs, and stays if it never does. */
+  .mark { position: absolute; right: 13%; top: 84px; width: clamp(180px, 23vw, 290px); aspect-ratio: 1; }
+  .mark > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  section { padding: clamp(48px, 7vw, 96px) 0; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px 5vw; align-items: center; }
+  .pair p { margin-top: 14px; color: #e2f1f8; }
+  .pair .button { margin: 24px 16px 0 0; }
+  .pair img { border-radius: 18px; }
+  #isles { background: var(--sea-shallow); }
+  #cogos { background: var(--sea-deep); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  li { color: var(--pale); }
+  li a { color: #fff; font-weight: 800; }
+  li a, li span { display: block; }
+  #lab ul { margin-top: 26px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px 40px; }
+  footer { padding: 0 0 48px; color: var(--pale); }
+  footer .in { border-top: 1px solid var(--line); padding-top: 28px; display: grid; gap: 14px; }
+  footer p { max-width: 44em; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+
+  @media (max-width: 760px) {
+    .top { min-height: max(790px, 100svh); background: url(media/harbour-tall.webp) 50% 100% / cover; }
+    nav a:not(.wordmark) { display: none; }
+    .mark { width: 140px; right: 0; top: 56px; }
+    .words { padding-top: 118px; max-width: none; }
+    .words p { margin: 14px 0 20px; font-size: 17px; }
+    .pair { grid-template-columns: minmax(0, 1fr); }
   }
-  .sections section h2 { margin-bottom: var(--s-4, 16px); }
-  .sections a { color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--border-light); text-underline-offset: 3px; }
-  .sections a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-  .sections .divider { margin: 0; }
 </style>
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script src="./eigen-form.js"></script>
 </head>
 <body>
-<!-- Hero mounts here via React, for the animated mark. Everything below is
-     plain static HTML: it exists whether or not the three CDN scripts above
-     ever load. -->
-<div id="root"></div>
+<header class="top"><div class="in">
+  <div class="mark" id="mark"><img src="media/mark.webp" width="600" height="600" alt="The Myrgic mark: a knot of three loops, in all colours"></div>
+  <nav aria-label="Main">
+    <a class="wordmark" href="/">myrgic</a>
+    <a href="/isles/">Isles</a><a href="#cogos">CogOS</a><a href="#lab">The lab</a><a href="https://github.com/myrgic">GitHub</a>
+  </nav>
+  <div class="words">
+    <h1>We make places that keep what you leave in them.</h1>
+    <p>One is a sea of islands to share with friends. One is a workspace on your own computer that all your AI tools share.</p>
+    <a class="button" href="/isles/play/">Play Myrgic Isles</a><a class="button quiet" href="#cogos">What else we make</a>
+  </div>
+</div></header>
 
-<main class="sections">
-  <section>
-    <h2>What Myrgic is</h2>
-    <p>Modern AI work is churn: sessions end, context windows fill, models get swapped. Myrgic builds on the other invariant, the frame of reference that moves with your work, the same trick motor engineers use to control a spinning machine by computing the frame that turns with it. Stillness is computed, not stored, so your projects and working history hold together no matter which model or session is underneath.</p>
-  </section>
+<main>
+<section id="isles"><div class="in pair">
+  <div>
+    <h2>Myrgic Isles</h2>
+    <p>A sea full of islands, and room for yours. Fish, sail, keep critters, have friends over.</p>
+    <p>When a friend visits, the island they call home takes a place in your sea. It stays when they’ve gone.</p>
+    <a class="button" href="/isles/play/">Play</a><a href="/isles/">See what’s out there</a>
+  </div>
+  <a href="/isles/"><img src="media/isles.webp" width="1280" height="720" loading="lazy" alt="Two characters at dusk on a snowy little island, in front of its house"></a>
+</div></section>
 
-  <hr class="divider">
-
-  <section>
+<section id="cogos"><div class="in pair">
+  <div>
     <h2>CogOS</h2>
-    <p>CogOS is a local daemon, written in Go, that gives every AI tool on your machine one shared, persistent workspace instead of a dozen disconnected memories. It keeps that state in a plain directory next to your code and speaks the Model Context Protocol, so Claude Code, Cursor, or your own agent can all read and write the same record. Swap the model, keep the workspace.</p>
-  </section>
+    <p>Your AI tools each keep their own memory, and none of them share it. CogOS is one small program on your own computer that gives them a common workspace, kept as plain files on your disk. It’s still there when the session ends or the model changes.</p>
+    <a class="button quiet" href="https://github.com/myrgic/cogos">Get CogOS</a>
+  </div>
+  <ul>
+    <li><a href="https://github.com/myrgic/mod3">mod3</a><span>Gives an agent a voice. It speaks while it works, and stops when you talk.</span></li>
+    <li><a href="https://github.com/myrgic/plugins">plugins</a><span>Skills and plugins for Claude Code and other agents.</span></li>
+    <li><a href="https://github.com/myrgic/myrgic-android">myrgic-android</a><span>Your agents’ rooms on an Android phone.</span></li>
+  </ul>
+</div></section>
 
-  <hr class="divider">
-
-  <section>
-    <h2>mod3</h2>
-    <p>mod3 is the voice channel: a small server that turns an agent's output into speech and listens back, so it can run as a spoken presence instead of only a chat window. It handles turn-taking on its own, queuing what it says, noticing when you talk over it, and yielding the floor. Point any MCP-speaking tool at it and it has a voice.</p>
-  </section>
-
-  <hr class="divider">
-
-  <section>
-    <h2>The code is public</h2>
-    <p>cogos, mod3, and the rest of the stack, including the site you're reading, are public repositories under the <a href="https://github.com/myrgic">myrgic GitHub org</a>. Clone them, run them, or read the source before you trust any of the above.</p>
-  </section>
-
-  <hr class="divider">
-
-  <section>
-    <h2>Contact</h2>
-    <p>Open an issue on any repo, or start a discussion in the <a href="https://github.com/myrgic">myrgic GitHub org</a>. That's the fastest way to reach the people building this.</p>
-  </section>
+<section id="lab"><div class="in">
+  <h2>Also from the lab</h2>
+  <ul>
+    <li><a href="/eigen-form/">eigen-form</a><span>Drawings that are really equations, running live. The knot at the top is one.</span></li>
+    <li><a href="https://github.com/myrgic/bot-foundry">bot-foundry</a><span>Design combat robots in a real CAD workshop. The physics to fight them is on its way.</span></li>
+    <li><a href="/research/">Research</a><span>Notes and papers on the ideas underneath.</span></li>
+  </ul>
+</div></section>
 </main>
 
-<script type="text/babel" src="Hero.jsx"></script>
-<script type="text/babel" src="Page.jsx"></script>
-<script type="text/babel">
-  ReactDOM.createRoot(document.getElementById('root')).render(<MyPage />);
+<footer><div class="in">
+  <p>The name comes from stigmergy: working together by leaving marks in a place you share, the way ants do. The long version is <a href="https://book.myrgic.com">a book</a>.</p>
+  <p class="links"><a href="https://github.com/myrgic">GitHub</a><a href="https://github.com/myrgic/isles/issues">Something broken in the Isles?</a><a href="https://github.com/myrgic/cogos/discussions">Questions about CogOS</a></p>
+</div></footer>
+
+<script src="eigen-form.js"></script>
+<script>
+  // The live mark, for whoever hasn't asked for less motion.
+  if (window.createTrefoilMark && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const canvas = document.createElement("canvas"), box = document.getElementById("mark"), still = box.firstElementChild;
+    canvas.width = canvas.height = 600;
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", still.alt);
+    createTrefoilMark(canvas, { precession: 90000 });
+    box.append(canvas);
+    // it takes one round of three seconds to draw the whole knot
+    still.style.transition = "opacity .6s";
+    canvas.style.cssText = "opacity:0;transition:opacity .6s";
+    setTimeout(() => { canvas.style.opacity = 1; still.style.opacity = 0; }, 3200);
+  }
 </script>
 </body>
 </html>
