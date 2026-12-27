@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Myrgic</title>
-<meta name="description" content="Myrgic makes places that keep what you leave in them: a sea of islands to share with friends, and a workspace on your own computer that all your AI tools share.">
+<meta name="description" content="The home of Myrgic Isles and CogOS.">
 <link rel="canonical" href="https://myrgic.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myrgic.com/">
 <meta property="og:title" content="Myrgic">
-<meta property="og:description" content="We make places that keep what you leave in them.">
+<meta property="og:description" content="The home of Myrgic Isles and CogOS.">
 <meta property="og:image" content="https://myrgic.com/media/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,13 +25,12 @@
 
   .top { position: relative; min-height: clamp(600px, 92svh, 900px); background: linear-gradient(90deg, #0a1d38b0, #0a1d3800 56%), url(media/harbour.webp) 25% 80% / cover; }
   .top .in { position: relative; }
-  nav { display: flex; align-items: center; gap: 4px 26px; padding-top: 18px; font-weight: 800; }
+  nav { display: flex; justify-content: flex-end; align-items: center; gap: 4px 26px; padding-top: 18px; font-weight: 800; }
   nav a { padding: 10px 0; text-decoration: none; }
   nav a:hover { text-decoration: underline; }
-  nav .wordmark { margin-right: auto; font-size: 32px; font-weight: 400; }
-  nav .wordmark:hover { text-decoration: none; }
   .words { padding-top: clamp(20px, 6vh, 64px); max-width: min(620px, 58%); text-shadow: 0 1px 12px #0a1d38; }
-  .words p { margin: 18px 0 26px; max-width: 28em; font-size: 18px; }
+  h1 { font-size: clamp(76px, 12vw, 148px); font-weight: 400; line-height: 1; }
+  .words p { margin: 14px 0 26px; font-size: clamp(19px, 2vw, 23px); text-wrap: balance; }
   .words .button { margin: 0 10px 12px 0; text-shadow: none; }
 
   /* The mark hangs in the sky. The picture stands there until the drawing runs, and stays if it never does. */
@@ -57,10 +56,9 @@
 
   @media (max-width: 760px) {
     .top { min-height: max(790px, 100svh); background: url(media/harbour-tall.webp) 50% 100% / cover; }
-    nav a:not(.wordmark) { display: none; }
+    nav { justify-content: flex-start; gap: 4px 22px; }
     .mark { width: 140px; right: 0; top: 56px; }
     .words { padding-top: 118px; max-width: none; }
-    .words p { margin: 14px 0 20px; font-size: 17px; }
     .pair { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
@@ -69,13 +67,12 @@
 <header class="top"><div class="in">
   <div class="mark" id="mark"><img src="media/mark.webp" width="600" height="600" alt="The Myrgic mark: a knot of three loops, in all colours"></div>
   <nav aria-label="Main">
-    <a class="wordmark" href="/">myrgic</a>
     <a href="/isles/">Isles</a><a href="#cogos">CogOS</a><a href="#lab">The lab</a><a href="https://github.com/myrgic">GitHub</a>
   </nav>
   <div class="words">
-    <h1>We make places that keep what you leave in them.</h1>
-    <p>One is a sea of islands to share with friends. One is a workspace on your own computer that all your AI tools share.</p>
-    <a class="button" href="/isles/play/">Play Myrgic Isles</a><a class="button quiet" href="#cogos">What else we make</a>
+    <h1>myrgic</h1>
+    <p>Places that keep what you leave in them.</p>
+    <a class="button" href="/isles/play/">Play Myrgic Isles</a>
   </div>
 </div></header>
 
