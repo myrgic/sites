@@ -1,0 +1,43 @@
+/* Myrgic's public look, "one sea": the night water of Myrgic Isles, with the mark over it.
+   For every page that people outside the lab arrive at. The lab's own pages (research, eigen-form)
+   keep colors_and_type.css. The rules are in the brand book, myrgic/design. */
+@font-face{font-family:"Myrgic Rounded";font-weight:500;font-display:swap;src:url(fonts/rounded-500.woff2) format("woff2")}
+@font-face{font-family:"Myrgic Rounded";font-weight:800;font-display:swap;src:url(fonts/rounded-800.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:400 500;font-display:swap;src:url(fonts/fraunces.woff2) format("woff2")}
+
+:root {
+  color-scheme: dark;
+
+  /* The water, from the bottom up. One of these is the ground of every section. */
+  --sea-floor:   #0a1d38;
+  --sea-deep:    #0c2f52;
+  --sea-shallow: #0b7391;
+
+  --foam: #eef7fb;  /* headings and text */
+  --pale: #c6e0ed;  /* longer text, captions */
+  --line: #ffffff30;
+
+  --sun: #ffc62e;   /* the one thing to press */
+  --ink: #173349;   /* text on --sun */
+  --focus: #8af0ff;
+
+  --font-display: Fraunces, ui-serif, Georgia, serif;
+  --font-body: "Myrgic Rounded", ui-rounded, Nunito, "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sea-floor); color: var(--foam); font: 500 17px/1.6 var(--font-body); }
+h1, h2 { margin: 0; font-family: var(--font-display); font-weight: 500; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(36px, 5.2vw, 64px); }
+h2 { font-size: clamp(29px, 3.4vw, 42px); }
+h3 { margin: 0; font-size: 19px; line-height: 1.35; font-weight: 800; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+.wordmark { font-family: var(--font-display); font-weight: 400; font-variation-settings: "opsz" 144; letter-spacing: -.02em; line-height: 1; }
+
+.button { display: inline-flex; align-items: center; min-height: 52px; padding: 8px 28px; border-radius: 99px; font-weight: 800; text-decoration: none; background: var(--sun); color: var(--ink); }
+.button:hover { background: #ffd35c; }
+.button.quiet { background: #0a1d38c0; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.button.quiet:hover { background: #0a1d38; }
