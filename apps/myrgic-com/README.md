@@ -8,7 +8,7 @@ from other sites. Where scripts run, the still picture of the mark gives way to 
 | | |
 |---|---|
 | `src/index.html` | The front page |
-| `src/media/harbour.webp`, `harbour-tall.webp`, `isles.webp` | Pictures from the game, the same as on [myrgic.com/isles](https://myrgic.com/isles/) |
+| `src/media/harbour.webp`, `harbour-tall.webp`, `isles.webp` | Pictures from the Isles 0.12.1, without any friend's character |
 | `src/media/mark.webp`, `icon.png` | The mark, drawn by `eigen-form.js` and saved |
 | `src/media/share.jpg` | What a link to the site shows in a chat, 1200 x 630 |
 
