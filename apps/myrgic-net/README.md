@@ -1,7 +1,7 @@
 # myrgic-net
 
 Redirect app for myrgic.net. Immediately redirects to https://myrgic.com/.
-Renders the Myrgic mark and wordmark during the brief redirect window.
+Shows the Myrgic mark on the way, on the same night blue as myrgic.com.
 
 ## Configuration
 
@@ -9,4 +9,4 @@ See `site.yaml` for the deployment spec.
 
 ## Build
 
-`build.sh` copies `src/` into `dist/`, pulls `eigen-form.js` and `colors_and_type.css` from packages/.
+`build.sh` copies `src/` into `dist/`. The page needs no script, font or style sheet.
