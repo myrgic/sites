@@ -12,5 +12,6 @@ from other sites. Where scripts run, the still picture of the mark gives way to 
 | `src/media/mark.webp`, `icon.png` | The mark, drawn by `eigen-form.js` and saved |
 | `src/media/share.jpg` | What a link to the site shows in a chat, 1200 x 630 |
 
-`bash apps/myrgic-com/build.sh` puts `src/`, the drawing library, both style sheets and the fonts into `dist/`. Look at
+`bash apps/myrgic-com/build.sh` puts `src/`, the drawing library, both style sheets and the fonts into `dist/`. It also
+fetches the live `isles-dev/`, because a deploy replaces everything; `SKIP_KEPT=1` leaves that out when you only want to look. Look at
 it through a local web server. `site.yaml` says where it is published.
